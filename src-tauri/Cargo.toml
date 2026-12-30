@@ -26,7 +26,6 @@ anyhow = "1"
 regex = "1"
 md5 = "0.7"
 dirs = "6"
-quick-xml = "0.37"
 urlencoding = "2"
 
 [profile.release]

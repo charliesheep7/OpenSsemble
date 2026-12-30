@@ -25,7 +25,7 @@
     <nav class="nav-tabs" aria-label="Primary">
       <button class="nav-tab active" data-view="studio">🎬 Studio</button>
       <button class="nav-tab" data-view="tools">🧰 Tools</button>
-      <button class="nav-tab" data-view="channels">📡 Automation</button>
+      <button class="nav-tab" data-view="api">🔌 REST API</button>
     </nav>
 
     <div class="topbar-right">
@@ -403,42 +403,15 @@
       </div>
     </section>
 
-    <section id="view-channels" class="view">
-      <div class="two-col">
-        <div class="surface-card">
-          <h3>📡 Channel Watchlist</h3>
-          <p class="muted">Track public YouTube channels via RSS and clip new uploads in one click.</p>
-          <form id="form-add-channel" class="stack-form">
-            <input id="ch-url" type="url" placeholder="https://www.youtube.com/@channelname" required />
-            <div class="row-3">
-              <label class="field-mini">Min score <input id="ch-score" type="number" min="0" max="100" value="75" /></label>
-              <label class="field-mini">Mode
-                <select id="ch-mode">
-                  <option value="talking">Talking</option>
-                  <option value="sports">Sports</option>
-                  <option value="game">Game</option>
-                </select>
-              </label>
-              <label class="field-mini">Style
-                <select id="ch-tpl">
-                  <option value="hormozi">Hormozi</option>
-                  <option value="mrbeast">MrBeast</option>
-                  <option value="box">Box</option>
-                  <option value="karaoke">Karaoke</option>
-                </select>
-              </label>
-            </div>
-            <button type="submit" class="btn-primary">Add channel</button>
-          </form>
-          <div id="channels-list" class="channels-list"></div>
-        </div>
-
-        <div class="surface-card">
-          <h3>🔌 Local REST API</h3>
-          <p class="muted">Automate OpenSsemble from scripts, n8n, Zapier, or Make with zero fees.</p>
-          <div class="code-panel">
-            <div class="code-head mono">POST /api/v1/shorts/create</div>
-            <pre><code>curl -X POST http://127.0.0.1:8765/api/v1/shorts/create \
+    <section id="view-api" class="view">
+      <div class="view-head">
+        <h2>🔌 Local REST API</h2>
+        <p class="muted">Automate OpenSsemble from scripts, n8n, Zapier, or Make with zero fees.</p>
+      </div>
+      <div class="surface-card">
+        <div class="code-panel">
+          <div class="code-head mono">POST /api/v1/shorts/create</div>
+          <pre><code>curl -X POST http://127.0.0.1:8765/api/v1/shorts/create \
   -H "Content-Type: application/json" \
   -d '{
     "source_type": "url",
@@ -453,11 +426,14 @@
       "auto_zoom": true
     }
   }'</code></pre>
-          </div>
-          <div class="code-panel mt-sm">
-            <div class="code-head mono">GET /api/v1/shorts/{requestId}</div>
-            <pre><code>curl http://127.0.0.1:8765/api/v1/shorts/YOUR_REQUEST_ID</code></pre>
-          </div>
+        </div>
+        <div class="code-panel">
+          <div class="code-head mono">GET /api/v1/shorts/{requestId}</div>
+          <pre><code>curl http://127.0.0.1:8765/api/v1/shorts/YOUR_REQUEST_ID</code></pre>
+        </div>
+        <div class="code-panel">
+          <div class="code-head mono">GET /api/health</div>
+          <pre><code>curl http://127.0.0.1:8765/api/health</code></pre>
         </div>
       </div>
     </section>
