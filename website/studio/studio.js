@@ -2376,7 +2376,6 @@ function bindEvents() {
     $("#dz-label").textContent = "Video selected — ready to clip";
     $("#dz-sub").textContent = "Click to swap video file or press Generate Clips";
     $("#btn-generate-file").disabled = state.busy;
-    $("#url-notice").classList.add("hidden");
   };
 
   $("#file-input").addEventListener("change", (e) => {
@@ -2409,36 +2408,6 @@ function bindEvents() {
       await runPipeline(sample.blob, "Built-in Sample Clip", sample);
     } catch (err) {
       toast(err.message || "Could not create sample clip.", true);
-    }
-  });
-
-  // Direct URL loader with YouTube/Twitch/Kick/Vimeo guidance
-  $("#btn-load-url").addEventListener("click", async () => {
-    const raw = $("#url-input").value.trim();
-    const notice = $("#url-notice");
-    const noticeText = $("#url-notice-text");
-    if (!raw) return;
-
-    const socialHost = /(youtube\.com|youtu\.be|twitch\.tv|kick\.com|vimeo\.com|tiktok\.com|instagram\.com)/i;
-    if (socialHost.test(raw)) {
-      noticeText.textContent = "Browsers block direct YouTube/Twitch/Kick/Vimeo downloads due to CORS. Drop a local video file above, or use the free macOS/Windows Desktop App (bundled with yt-dlp) for URL clipping.";
-      notice.classList.remove("hidden");
-      return;
-    }
-
-    try {
-      notice.classList.add("hidden");
-      setPipelineProgress("ingest", 5, raw, "Fetching direct video URL…");
-      const res = await fetch(raw);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const blob = await res.blob();
-      const name = raw.split("/").pop()?.split("?")[0] || "direct-video.mp4";
-      setSelectedFile(blob, name);
-      await runPipeline(blob, name);
-    } catch {
-      noticeText.textContent = "Could not fetch that URL directly (the host likely blocks browser CORS). Download the file and drop it above, or use the free Desktop App.";
-      notice.classList.remove("hidden");
-      $("#active-job-card").classList.add("hidden");
     }
   });
 

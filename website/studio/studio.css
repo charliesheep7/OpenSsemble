@@ -146,23 +146,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .drop-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-.input-bar { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
-.url-field {
-  flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
-  background: var(--control); border: 1px solid var(--border); border-radius: 11px; padding: 0 12px;
+.ingest-meta-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-top: 10px;
 }
-.field-icon { color: var(--muted); flex-shrink: 0; }
-.url-field input {
-  flex: 1; background: transparent; border: 0; outline: 0;
-  padding: 10px 0; font-size: 13px; min-width: 0;
-}
-
-.notice-banner {
-  margin-top: 10px; padding: 10px 14px; border-radius: 12px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.38);
-  color: #fde68a; font-size: 12.5px;
-}
+.desktop-note { margin: 0; font-size: 12.5px; }
 .notice-link { font-weight: 700; color: #67e8f9; text-decoration: underline; }
 
 .btn-primary, .btn-secondary {

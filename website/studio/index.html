@@ -77,21 +77,9 @@
         </div>
       </div>
 
-      <div class="input-bar">
-        <div class="url-field">
-          <svg class="field-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-          </svg>
-          <input id="url-input" type="url" placeholder="Or paste a direct CORS-enabled .mp4 / .webm URL" />
-        </div>
-        <button id="btn-load-url" class="btn-secondary" type="button">Load URL</button>
-        <button id="btn-toggle-params" class="btn-secondary" type="button" aria-expanded="true" aria-controls="params-bar">⚙️ Parameters</button>
-      </div>
-
-      <div id="url-notice" class="notice-banner hidden" role="status">
-        <span id="url-notice-text"></span>
-        <a id="url-notice-link" class="notice-link" href="/#download">Get the free Desktop App →</a>
+      <div class="ingest-meta-row">
+        <p class="desktop-note muted">Want to clip directly from YouTube or Twitch links? <a class="notice-link" href="/#download">Use the free Desktop App →</a></p>
+        <button id="btn-toggle-params" class="btn-secondary sm" type="button" aria-expanded="true" aria-controls="params-bar">⚙️ Parameters</button>
       </div>
 
       <div class="mode-grid" id="video-mode-cards">
