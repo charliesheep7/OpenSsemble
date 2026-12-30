@@ -40,7 +40,6 @@ npx --yes @tauri-apps/cli@^2 build
 - `src-tauri/src/tracker.rs` — Pure-Rust FFmpeg raw-RGB speaker/action/facecam tracker
 - `src-tauri/src/captions.rs` — Pure-Rust `image` + `ab_glyph` animated RGBA caption engine (embedded `Montserrat-ExtraBold.ttf`) + SRT/VTT export
 - `src-tauri/src/renderer.rs` — FFmpeg filtergraph builder (`auto_cut`, `auto_zoom`, framing, filters, B-Roll, audio mix, VideoToolbox/x264)
-- `src-tauri/src/automation.rs` — YouTube Channel RSS & `yt-dlp` watchlist
 - `ui/` — Zero-build Vibrant Cinema Studio UI (`index.html`, `styles.css`, `app.js`, `assets/`)
 - `website/` — Static launch site for Vercel
 - `.github/workflows/release.yml` — macOS + Windows executable builds

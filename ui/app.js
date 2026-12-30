@@ -67,7 +67,6 @@
       const target = btn.dataset.view;
       $$(".view").forEach((v) => v.classList.remove("active"));
       $(`#view-${target}`).classList.add("active");
-      if (target === "channels") loadChannels();
     });
   });
 
@@ -693,73 +692,6 @@
   bindTool("#form-caption", "/api/tools/caption", "#result-caption", (d) =>
     `<a class="btn-secondary" href="${d.srt_url}" download>SRT</a><a class="btn-secondary" href="${d.vtt_url}" download>VTT</a>`
   );
-
-  // Channels
-  async function loadChannels() {
-    try {
-      const res = await fetch("/api/channels");
-      const channels = await res.json();
-      const el = $("#channels-list");
-      if (!channels.length) {
-        el.innerHTML = `<p class="empty-note">No channels tracked yet.</p>`;
-        return;
-      }
-      el.innerHTML = "";
-      channels.forEach((ch) => {
-        const card = document.createElement("div");
-        card.className = "channel-card";
-        const vids = (ch.latest_videos || [])
-          .map((v) => `<div class="ch-vid-row"><span>${escapeHtml(v.title)}</span><button class="dl-btn btn-clip-vid" data-url="${escapeHtml(v.url)}" data-title="${escapeHtml(v.title)}" data-mode="${ch.video_mode}" data-tpl="${ch.template}">CLIP</button></div>`)
-          .join("");
-        card.innerHTML = `
-          <div class="channel-head">
-            <div><strong>${escapeHtml(ch.name)}</strong><div class="muted mono">${ch.video_mode} · ${ch.template} · min ${ch.min_viral_score}</div></div>
-            <div style="display:flex;gap:4px">
-              <button class="btn-secondary btn-ch-check">Refresh</button>
-              <button class="icon-btn btn-ch-del" title="Remove">×</button>
-            </div>
-          </div>
-          <div class="ch-vids">${vids || '<span class="muted">No recent uploads.</span>'}</div>
-        `;
-        card.querySelector(".btn-ch-check").addEventListener("click", async () => {
-          await fetch(`/api/channels/${ch.channel_id}/check`, { method: "POST" });
-          loadChannels();
-        });
-        card.querySelector(".btn-ch-del").addEventListener("click", async () => {
-          await fetch(`/api/channels/${ch.channel_id}`, { method: "DELETE" });
-          loadChannels();
-        });
-        card.querySelectorAll(".btn-clip-vid").forEach((b) => {
-          b.addEventListener("click", async () => {
-            $$('.nav-tab[data-view="studio"]')[0].click();
-            setVideoMode(b.dataset.mode);
-            setTemplate(b.dataset.tpl);
-            await submitJob({ source_type: "url", url: b.dataset.url, title: b.dataset.title });
-          });
-        });
-        el.appendChild(card);
-      });
-    } catch {}
-  }
-
-  $("#form-add-channel").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const url = $("#ch-url").value.trim();
-    if (!url) return;
-    await fetch("/api/channels", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        url,
-        min_viral_score: parseInt($("#ch-score").value || "75", 10),
-        video_mode: $("#ch-mode").value,
-        template: $("#ch-tpl").value,
-      }),
-    });
-    $("#ch-url").value = "";
-    loadChannels();
-    toast("Channel added");
-  });
 
   // Settings
   $("#btn-open-settings").addEventListener("click", async () => {

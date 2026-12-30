@@ -88,9 +88,6 @@ pub fn models_dir() -> PathBuf {
 pub fn local_bin_dir() -> PathBuf {
     data_dir().join("bin")
 }
-pub fn channels_file() -> PathBuf {
-    data_dir().join("channels.json")
-}
 pub fn settings_file() -> PathBuf {
     data_dir().join("settings.json")
 }
@@ -388,50 +385,6 @@ impl Default for JobRecord {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
-#[serde(default)]
-pub struct ChannelVideo {
-    pub video_id: String,
-    pub title: String,
-    pub url: String,
-    pub published: String,
-    pub thumbnail: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(default)]
-pub struct ChannelRecord {
-    pub channel_id: String,
-    pub name: String,
-    pub url: String,
-    pub feed_url: String,
-    pub min_viral_score: u32,
-    pub preferred_length: String,
-    pub video_mode: String,
-    pub template: String,
-    pub last_checked: Option<f64>,
-    pub latest_videos: Vec<ChannelVideo>,
-    pub created_at: f64,
-}
-
-impl Default for ChannelRecord {
-    fn default() -> Self {
-        Self {
-            channel_id: short_id(10),
-            name: String::new(),
-            url: String::new(),
-            feed_url: String::new(),
-            min_viral_score: 75,
-            preferred_length: "medium".into(),
-            video_mode: "talking".into(),
-            template: "hormozi".into(),
-            last_checked: None,
-            latest_videos: Vec::new(),
-            created_at: now_ts(),
-        }
-    }
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AppSettings {
@@ -502,26 +455,6 @@ pub fn delete_job_files(job_id: &str) -> bool {
         fs::remove_dir_all(target).is_ok()
     } else {
         false
-    }
-}
-
-pub fn load_channels() -> Vec<ChannelRecord> {
-    let path = channels_file();
-    let _g = io_lock().lock().unwrap_or_else(|e| e.into_inner());
-    fs::read_to_string(path)
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
-}
-
-pub fn save_channels(channels: &[ChannelRecord]) {
-    let path = channels_file();
-    let tmp = path.with_extension("json.tmp");
-    if let Ok(json) = serde_json::to_string_pretty(channels) {
-        let _g = io_lock().lock().unwrap_or_else(|e| e.into_inner());
-        if fs::write(&tmp, json).is_ok() {
-            let _ = fs::rename(&tmp, &path);
-        }
     }
 }
 

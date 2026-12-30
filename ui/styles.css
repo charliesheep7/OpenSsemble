@@ -462,8 +462,6 @@ input[type="range"] { width: 100%; accent-color: var(--violet); }
 .view-head { margin-bottom: 18px; }
 .view-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
 .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-.two-col > * { min-width: 0; }
 .surface-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
   backdrop-filter: blur(12px);
@@ -475,16 +473,6 @@ input[type="range"] { width: 100%; accent-color: var(--violet); }
 .tool-result { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
 .tool-result video { width: 100%; max-height: 260px; border-radius: 7px; background: #000; }
 .dl-strip { display: flex; gap: 6px; margin-top: 8px; }
-
-.channels-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-.channel-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: rgba(7,9,19,0.45); }
-.channel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.ch-vids { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
-.ch-vid-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  font-size: 12px; padding: 5px 8px; border-radius: 6px; background: var(--surface);
-}
-.ch-vid-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .code-panel { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: rgba(7,9,19,0.6); margin-top: 12px; }
 .code-head { font-size: 10.5px; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--control); }
@@ -555,7 +543,7 @@ input[type="range"] { width: 100%; accent-color: var(--violet); }
   .tpl-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
-  .workspace, .two-col, .editor-grid, .mode-grid { grid-template-columns: 1fr; }
+  .workspace, .editor-grid, .mode-grid { grid-template-columns: 1fr; }
   .rail { position: static; }
   .ed-player, .ed-transcript { border-right: none; border-bottom: 1px solid var(--border); }
   .editor-shell { height: 95vh; overflow-y: auto; }

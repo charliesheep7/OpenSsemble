@@ -2,7 +2,7 @@ use axum::{
     extract::{DefaultBodyLimit, Multipart, Path as AxumPath},
     http::{header, StatusCode},
     response::{Html, IntoResponse, Response},
-    routing::{delete, get, post, put},
+    routing::{get, post, put},
     Json, Router,
 };
 use serde::Deserialize;
@@ -13,14 +13,13 @@ use std::process::Command;
 use tower_http::cors::CorsLayer;
 use tower_http::services::ServeDir;
 
-use crate::automation::{add_channel, check_channel, remove_channel};
 use crate::bins::{
     check_binary_ok, check_whisper_ok, ffmpeg_bin, has_videotoolbox, js_runtime_arg, yt_dlp_bin,
 };
 use crate::curator::curate_clips;
 use crate::ingest::{download_url, ensure_builtin_assets, generate_demo_video, probe_media, probe_url};
 use crate::models::{
-    data_dir, delete_job_files, downloads_dir, job_dir, list_jobs, load_channels, load_job,
+    data_dir, delete_job_files, downloads_dir, job_dir, list_jobs, load_job,
     load_settings, now_ts, resolve_media_url, save_job, save_settings, short_id, tools_dir,
     uploads_dir, AppSettings, ClipItem, ClipStyleConfig, ClipUpdateRequest, JobCreateRequest,
     JobRecord,
@@ -60,9 +59,6 @@ pub fn build_router() -> Router {
         .route("/api/tools/trim", post(api_tool_trim))
         .route("/api/tools/crop", post(api_tool_crop))
         .route("/api/tools/caption", post(api_tool_caption))
-        .route("/api/channels", get(api_list_channels).post(api_add_channel))
-        .route("/api/channels/{channel_id}/check", post(api_check_channel))
-        .route("/api/channels/{channel_id}", delete(api_delete_channel))
         .route("/api/settings", get(api_get_settings).put(api_save_settings))
         .route("/api/v1/shorts/create", post(api_v1_create_shorts))
         .route("/api/v1/shorts/{job_id}", get(api_v1_get_shorts))
@@ -724,58 +720,6 @@ async fn api_tool_caption(mp: Multipart) -> Result<Json<Value>, (StatusCode, Jso
         }))),
         Ok(Err(e)) => Err(json_err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string())),
         Err(e) => Err(json_err(StatusCode::INTERNAL_SERVER_ERROR, e.to_string())),
-    }
-}
-
-async fn api_list_channels() -> Json<Value> {
-    Json(serde_json::to_value(load_channels()).unwrap_or(json!([])))
-}
-
-#[derive(Deserialize)]
-struct AddChannelReq {
-    url: String,
-    #[serde(default = "default_score")]
-    min_viral_score: u32,
-    #[serde(default = "default_len")]
-    preferred_length: String,
-    #[serde(default = "default_mode")]
-    video_mode: String,
-    #[serde(default = "default_tpl")]
-    template: String,
-}
-fn default_score() -> u32 { 75 }
-fn default_len() -> String { "medium".into() }
-fn default_mode() -> String { "talking".into() }
-fn default_tpl() -> String { "hormozi".into() }
-
-async fn api_add_channel(Json(req): Json<AddChannelReq>) -> Json<Value> {
-    let rec = add_channel(
-        req.url.trim().to_string(),
-        req.min_viral_score,
-        req.preferred_length,
-        req.video_mode,
-        req.template,
-    )
-    .await;
-    Json(serde_json::to_value(rec).unwrap_or(Value::Null))
-}
-
-async fn api_check_channel(
-    AxumPath(id): AxumPath<String>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    check_channel(&id)
-        .await
-        .map(|r| Json(serde_json::to_value(r).unwrap_or(Value::Null)))
-        .ok_or_else(|| json_err(StatusCode::NOT_FOUND, "Channel not found"))
-}
-
-async fn api_delete_channel(
-    AxumPath(id): AxumPath<String>,
-) -> Result<Json<Value>, (StatusCode, Json<Value>)> {
-    if remove_channel(&id) {
-        Ok(Json(json!({ "deleted": true })))
-    } else {
-        Err(json_err(StatusCode::NOT_FOUND, "Channel not found"))
     }
 }
 

@@ -32,7 +32,7 @@ OpenSsemble turns long-form videos (YouTube, Twitch VODs, Kick, Vimeo, or local 
 - **Pure-Rust Smart Tracking:** FFmpeg raw-RGB skin-tone + motion-energy speaker tracking (`Talking`), action centroid tracking (`Sports`), and 4-corner webcam detection (`Game`).
 - **7 Pure-Rust Animated Caption Templates:** `Hormozi`, `MrBeast`, `Karaoke`, `Box`, `Letterbox`, `Neon`, and `Minimal` rendered with `image` + `ab_glyph` (embedded OFL `Montserrat-ExtraBold.ttf` — zero `libass`/`drawtext` required), Hook banners, CTA pills, End Screens, and **SRT / VTT** export.
 - **Auto-Edits & Mastering:** Dead-air silence removal (`>0.55s`), dynamic punch-in zoom, `9:16` / `1:1` / `16:9` framing (`auto`, `fill`, `fit_blur`, `game_split`, `gameplay_underlay`), color filters, built-in music loops, EBU R128 loudness normalization, and timed **B-Roll cutaways**.
-- **Cinema No-Timeline Clip Editor, Quick Tools & Channel Automation:** Click words to seek, double-click to edit, `×` to cut words/pauses, re-render instantly; standalone **Trim**, **Crop**, and **Captions** tools; YouTube RSS watchlist + REST API (`/api/v1/shorts/create`).
+- **Cinema No-Timeline Clip Editor, Quick Tools & Local REST API:** Click words to seek, double-click to edit, `×` to cut words/pauses, re-render instantly; standalone **Trim**, **Crop**, and **Captions** tools; local REST API (`/api/v1/shorts/create`).
 - **Feature Requests:** In-app `💡 Feature Request` opens a pre-filled GitHub issue (`labels=feature-request`) with a copy fallback.
 
 ---
