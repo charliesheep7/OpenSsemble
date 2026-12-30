@@ -1,15 +1,16 @@
 # OpenSsemble
 
-**100% Free, Native Rust AI Video Clipper & Animated Caption Studio — Zero Python, Zero Credits, Zero Watermarks.**
+**100% Free, Open-Source AI Video Clipper & Animated Caption Studio — Run in Your Browser or Native Rust Desktop App. Zero Credits, Zero Watermarks.**
 
+[![Open in Browser](https://img.shields.io/badge/Open_in_Browser-Web_Studio-22d3ee?style=for-the-badge)](https://openssemble.vercel.app/studio)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![Rust + Tauri v2](https://img.shields.io/badge/Rust-Tauri%20v2-070913.svg)](https://v2.tauri.app/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-powered-22d3ee.svg)](https://ffmpeg.org/)
 [![whisper.cpp](https://img.shields.io/badge/whisper.cpp-local%20STT-fbbf24.svg)](https://github.com/ggml-org/whisper.cpp)
 
-OpenSsemble turns long-form videos (YouTube, Twitch VODs, Kick, Vimeo, or local MP4/MOV/WebM files) into vertical **Shorts, Reels, and TikToks** completely on your own machine — packaged as native **macOS (`.dmg`)** and **Windows (`.exe` / `.msi`)** desktop apps built with **Rust**, **Tauri v2**, **Axum**, **whisper.cpp**, **FFmpeg**, and **yt-dlp**.
+OpenSsemble turns long-form videos into vertical **Shorts, Reels, and TikToks** completely on your own device — either **instantly in your browser** ([Web Studio](https://openssemble.vercel.app/studio)) or as native **macOS (`.dmg`)** and **Windows (`.exe` / `.msi`)** desktop apps built with **Rust**, **Tauri v2**, **Axum**, **whisper.cpp**, **FFmpeg**, and **yt-dlp** (supporting YouTube, Twitch VODs, Kick, Vimeo, and local files).
 
-**Website source:** [`website/`](website/) · **Feature requests:** [💡 open a request](https://github.com/juned77/OpenSsemble/issues/new?labels=feature-request) · **Roadmap:** [live feature-request issues](https://github.com/juned77/OpenSsemble/issues?q=is%3Aissue+is%3Aopen+label%3Afeature-request)
+**Website:** [openssemble.vercel.app](https://openssemble.vercel.app) · **Try in Browser:** [openssemble.vercel.app/studio](https://openssemble.vercel.app/studio) · **Feature requests:** [💡 open a request](https://github.com/juned77/OpenSsemble/issues/new?labels=feature-request) · **Roadmap:** [live feature-request issues](https://github.com/juned77/OpenSsemble/issues?q=is%3Aissue+is%3Aopen+label%3Afeature-request)
 
 ---
 
@@ -23,6 +24,7 @@ OpenSsemble turns long-form videos (YouTube, Twitch VODs, Kick, Vimeo, or local 
 
 ## Features
 
+- **100% In-Browser Web Studio (Zero Install):** Open [openssemble.vercel.app/studio](https://openssemble.vercel.app/studio) to drop a video file, run local Whisper transcription (WebGPU/WASM), score viral clips, edit captions without a timeline, and export MP4/SRT/VTT right inside your browser tab — with zero uploads.
 - **Vibrant Cinema Multimedia Creator Studio:** Panoramic artwork banner, image-backed Talking / Sports / Game mode cards, 7 mini-smartphone caption templates, glowing Viral Score badges, thumbnail-rich Projects sidebar, and a 5-stage live pipeline tracker.
 - **100% Native Rust Desktop App (Zero Python):** Tiny native binary with embedded `axum` API, byte-range `/media` streaming, and a zero-build studio UI.
 - **Desktop Window & Headless Server:** Launch directly as a native macOS/Windows desktop app, or run `--headless --port 8765` for CLI/automation/LAN use.
@@ -37,9 +39,17 @@ OpenSsemble turns long-form videos (YouTube, Twitch VODs, Kick, Vimeo, or local 
 
 ---
 
-## Install & Run
+## Try & Install
 
-### Option 1 — Prebuilt Desktop Executables (Recommended for Creators)
+### Option 1 — Run Instantly in Your Browser (No Download)
+
+Launch **[OpenSsemble Web Studio](https://openssemble.vercel.app/studio)** directly in your browser — drop a local video file (or click **Run sample clip**), generate viral clips, edit captions, and export MP4/SRT/VTT with zero server uploads.
+
+*(Need YouTube/Twitch/Kick/Vimeo URL clipping or multi-hour 4K VODs? Use Option 2 below.)*
+
+---
+
+### Option 2 — Prebuilt Desktop Executables (Recommended for Creators)
 
 Download the latest installer from **[GitHub Releases](https://github.com/juned77/OpenSsemble/releases)**:
 - **macOS:** `OpenSsemble_*.dmg` *(unsigned open-source build — on first open, right-click → **Open** to bypass Gatekeeper)*
@@ -49,7 +59,7 @@ Bundled sidecar binaries (`ffmpeg`, `ffprobe`, `whisper-cli`, `yt-dlp`) are incl
 
 ---
 
-### Option 2 — Build & Run from Source
+### Option 3 — Build & Run from Source
 
 #### Prerequisites
 ```bash
@@ -83,7 +93,7 @@ cd OpenSsemble
 
 ---
 
-### Option 3 — Package Standalone `.app`/`.dmg` or `.exe`/`.msi`
+### Option 4 — Package Standalone `.app`/`.dmg` or `.exe`/`.msi`
 
 ```bash
 # macOS
